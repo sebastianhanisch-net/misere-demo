@@ -1,0 +1,106 @@
+{
+ "einzelreihen": {
+  "misere": "NPNNPNNNNPNNPNNNNNNNPNNNNNNNNNNNNNNNNNNNN",
+  "n_max": 40,
+  "normal": "PNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+ },
+ "erster_zug": [
+  {
+   "falsch_ordnet": 6,
+   "falsch_positionen": 6,
+   "k": 1,
+   "m": 7,
+   "nenner_ordnet": 6,
+   "nenner_positionen": 6
+  },
+  {
+   "falsch_ordnet": 24,
+   "falsch_positionen": 12,
+   "k": 2,
+   "m": 7,
+   "nenner_ordnet": 54,
+   "nenner_positionen": 27
+  },
+  {
+   "falsch_ordnet": 72,
+   "falsch_positionen": 18,
+   "k": 3,
+   "m": 7,
+   "nenner_ordnet": 444,
+   "nenner_positionen": 103
+  },
+  {
+   "falsch_ordnet": 192,
+   "falsch_positionen": 24,
+   "k": 4,
+   "m": 7,
+   "nenner_ordnet": 3576,
+   "nenner_positionen": 278
+  },
+  {
+   "falsch_ordnet": 480,
+   "falsch_positionen": 30,
+   "k": 5,
+   "m": 7,
+   "nenner_ordnet": 28656,
+   "nenner_positionen": 690
+  },
+  {
+   "falsch_ordnet": 1152,
+   "falsch_positionen": 36,
+   "k": 6,
+   "m": 7,
+   "nenner_ordnet": 229344,
+   "nenner_positionen": 1481
+  },
+  {
+   "falsch_ordnet": 10,
+   "falsch_positionen": 10,
+   "k": 1,
+   "m": 11,
+   "nenner_ordnet": 10,
+   "nenner_positionen": 10
+  },
+  {
+   "falsch_ordnet": 40,
+   "falsch_positionen": 20,
+   "k": 2,
+   "m": 11,
+   "nenner_ordnet": 130,
+   "nenner_positionen": 65
+  },
+  {
+   "falsch_ordnet": 120,
+   "falsch_positionen": 30,
+   "k": 3,
+   "m": 11,
+   "nenner_ordnet": 1612,
+   "nenner_positionen": 337
+  },
+  {
+   "falsch_ordnet": 320,
+   "falsch_positionen": 40,
+   "k": 4,
+   "m": 11,
+   "nenner_ordnet": 19384,
+   "nenner_positionen": 1246
+  },
+  {
+   "falsch_ordnet": 800,
+   "falsch_positionen": 50,
+   "k": 5,
+   "m": 11,
+   "nenner_ordnet": 233200,
+   "nenner_positionen": 4081
+  },
+  {
+   "falsch_ordnet": 1920,
+   "falsch_positionen": 60,
+   "k": 6,
+   "m": 11,
+   "nenner_ordnet": 2798560,
+   "nenner_positionen": 11493
+  }
+ ],
+ "hinweis": "Erzeugt von tools/mis_make_tables.py; Wahrheit = vollständige Rückwärtsinduktion. N = der Zugberechtigte gewinnt, P = er verliert."
+}
