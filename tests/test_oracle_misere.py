@@ -88,7 +88,7 @@ def test_kayles_einzelreihen_gegen_bitmasken_bis_16(misere, kayles_wahr):
 
 
 def test_kayles_grundy_werte_erst_nach_der_wahrheit(kayles_wahr):
-    """Normalspiel: P genau bei XOR der Grundy-Werte 0 (mex-Rechnung als Prüfling) für alle Positionen bis 14 Pins; Anfang der Folge wie in der Literatur (Wikipedia „Kayles“)."""
+    """Normalspiel: P genau bei XOR der Grundy-Werte 0 (mex-Rechnung als Prüfling) für alle Positionen bis 14 Pins; Anfang der Folge als fester Regressionswert."""
     wn, _ = kayles_wahr(14)
     g = grundy_kayles(14)
     assert g[:12] == [0, 1, 2, 3, 1, 4, 3, 2, 1, 4, 2, 6]

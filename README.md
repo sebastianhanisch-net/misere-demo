@@ -6,7 +6,7 @@ Stück der Linie **Kombinatorische Spiele** in der „Konzepte“-Reihe für die
 Rückwärtsinduktion, aber eine andere Regel am Ende der Partie. Im Normalspiel verliert, wer nicht mehr ziehen kann; in Misère gewinnt er. Die Demo misst, wo die bekannte Nim-Summen-Regel dadurch kippt, wo nicht, und warum die Normalstrategie trotzdem ganze Partien verliert.
 Benachbarte Stücke der Linie, nur benannt: `nim-summe-demo`, `grundy-wert-demo`, `endgame-tablebase-demo`. Die Spiele sind hier selbst das Vehikel, es gibt keine Kulisse aus Logistik oder Betrieb. Zufallsstellungen sind erfundene Daten (Zufalls-Seed), die Demo gibt keine Beratung.
 
-Die Demo gehört zum Repository `github.com/sebastianhanisch-net/misere-demo`; die App-Adresse ist `sebastianhanisch-misere-demo` (noch nicht deployt).
+Die Demo gehört zum Repository `github.com/sebastianhanisch-net/misere-demo`; die App-Adresse ist `sebastianhanisch-misere-demo`.
 
 ## Warum dieses Problem
 
@@ -31,7 +31,7 @@ Abweichungen vom Plan und Funde beim Bau:
 * **Position:** Multimenge der Haufengrößen (sortiertes Tupel positiver Zahlen); Positionen mit k Haufen der Größen 0 bis m sind die Multimengen aus {0, …, m}; es gibt C(m + k, k) davon. Startstellungen sind die **geordneten** k-Tupel ((m + 1)^k), jeder Haufen unabhängig gleichverteilt.
 * **Regeln:** Normalspiel (wer nicht ziehen kann, verliert) und Misère (wer nicht ziehen kann, gewinnt). N heißt: Der Zugberechtigte gewinnt bei richtigem Spiel; P: er verliert.
 * **Wahrheit:** vollständige Rückwärtsinduktion über alle Positionen, nach der Steinzahl geordnet, ohne mex, ohne XOR, ohne Formel. XOR, Regeln und Formeln werden erst danach gegen diese Wahrheit gelegt.
-* **g und c:** g Haufen mit mindestens 2 Steinen, c Haufen mit genau 1 Stein. **Misère-Regel (aus der Literatur, Zusammenfassung gelesen, vor Veröffentlichung am Original prüfen):** P genau dann, wenn (g = 0 und c ungerade) oder (g ≥ 1 und Nim-Summe 0). Hier wird sie nur gemessen.
+* **g und c:** g Haufen mit mindestens 2 Steinen, c Haufen mit genau 1 Stein. **Misère-Regel (Bouton 1901/02, Abschnitt 6):** P genau dann, wenn (g = 0 und c ungerade) oder (g ≥ 1 und Nim-Summe 0). Hier wird sie nur gemessen.
 * **Kayles:** Eine Reihe aus n Pins; ein Zug nimmt 1 oder 2 benachbarte Pins einer Reihe und teilt sie so in höchstens zwei Reihen. Positionen sind Multimengen der Reihenlängen.
 * **Summen:** A + X legt zwei Spiele nebeneinander; gezogen wird in genau einer Komponente. „Gleicher Normalwert“ ist gemessen als: A + B ist im Normalspiel P (ohne XOR, ohne mex).
 * Die Formeln stehen im Expander „📐 Mathematische Formulierung“ der App.
@@ -86,7 +86,7 @@ Der geschlossene Nenner (m + 1)^k − (m + 1)^(k−1) − 2^(k−1) gilt für k 
 * **Die Startverteilung ist festgelegt:** jeder Haufen unabhängig gleichverteilt in 0 bis m. Die Anteile falscher erster Züge gelten für sie; andere Startverteilungen sind nicht gemessen.
 * **Die Partie-Aussage (B6) ist aufgezählt, nicht allgemein bewiesen:** gezählt in den Zellen k = 2 bis 6 bei m = 7 sowie (3, 11) und (5, 11) (`tests/test_claims.py`), und in den Tabellen der App für jede gewählte Zelle. Für Kayles ist sie nicht gemessen.
 * **Die Summierbarkeits-Zahlen (B7, B9) sind Zählungen eines gewählten Rasters,** keine Häufigkeiten unter Zufallsspielen. Ein einziger trennender Kontext genügt als Gegenbeispiel; dass man in einem Raster keinen findet, zeigt keine Gleichheit.
-* **Misère-Quotienten (Plambeck und Siegel; Lesestufe: Kurzfassung, Original nicht eingesehen) sind nicht gerechnet:** „Misère-Spiele haben keinen Grundy-Wert“ wäre nach dieser Kurzfassung zu stark, denn Quotienten verallgemeinern die Idee. Die Demo zählt nur Gegenbeispiele in einem Raster.
+* **Misère-Quotienten (Plambeck und Siegel 2008) sind nicht gerechnet:** „Misère-Spiele haben keinen Grundy-Wert“ wäre zu stark, denn Quotienten verallgemeinern die Idee. Die Demo zählt nur Gegenbeispiele in einem Raster.
 * **Dawson's Kayles und größere Oktalspiele** kommen nicht vor.
 * **Keine Laufzeitangaben:** Wie lange die größte Rechnung (k = 8, m = 11) in der Cloud dauert, ist nicht gemessen; die App zeigt dafür einen Hinweis beim Rechnen.
 
@@ -112,11 +112,10 @@ Insgesamt **391 Tests**, alle ohne Netz und ohne Zufall in den Zählungen.
 
 ## Literatur
 
-Alle Angaben aus der Literatur, Zusammenfassung gelesen, vor Veröffentlichung am Original prüfen; kein Volltext gelesen.
+* C. L. Bouton: [Nim, a game with a complete mathematical theory](https://archive.org/details/jstor-1967631). *Annals of Mathematics* (2) 3 (1901/02), S. 35–39 (Normalregel; Abschnitt 6 die Misère-Regel; im Volltext gelesen).
+* T. E. Plambeck und A. N. Siegel: [Misère quotients for impartial games](https://arxiv.org/abs/math/0609825). *Journal of Combinatorial Theory, Series A* (2008), S. 593–622 (Einleitung und Anfang von Abschnitt 2 gelesen).
 
-* C. L. Bouton: Nim, a game with a complete mathematical theory. *Annals of Mathematics* (2) 3 (1901/02), S. 35–39 (Normalregel; Lesestufe: Zusammenfassung in einem Nachschlagewerk).
-* T. E. Plambeck und A. N. Siegel: Misère quotients for impartial games. *Journal of Combinatorial Theory, Series A* (2008), S. 593–622 (Lesestufe: Kurzfassung).
-* Misère-Regel für Nim und Kayles-Einzelreihen: Nachschlagewerk-Artikel „Nim“ und „Kayles“ (Zusammenfassung); die Zahlen dieser Demo sind nicht aus der Literatur übernommen, sondern gerechnet.
+Die Zahlen dieser Demo sind nicht aus der Literatur übernommen, sondern gerechnet.
 
 ## Dateistruktur
 

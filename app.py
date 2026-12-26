@@ -128,7 +128,7 @@ with st.expander("So funktioniert Misère", expanded=True):
    Das geschieht für beide Regeln getrennt, ohne Nim-Summe und ohne Formel.
 3. **Die Normalregel.** Im Normalspiel ist eine Position genau dann P, wenn die **Nim-Summe** (das XOR aller Haufengrößen, nach Bouton 1901/02) 0 ist. Die **Normalstrategie** zieht deshalb auf Nim-Summe 0, wo das möglich ist (bei Nim-Summe 0 ist jeder Zug beliebig).
 4. **Die Misère-Regel.** Sei g die Zahl der Haufen mit mindestens 2 Steinen und c die Zahl der Haufen mit genau 1 Stein. In Misère ist eine Position genau dann P, wenn (g = 0 und c ungerade) oder (g ≥ 1 und Nim-Summe 0).
-   Die Regel steht in der Literatur (Wikipedia „Nim“, Zusammenfassung gelesen, vor Veröffentlichung am Original prüfen); hier wird sie gegen die Rückwärtsinduktion gemessen (Experiment 2).
+   Die Regel geht auf Bouton (1901/02, Abschnitt 6) zurück; hier wird sie gegen die Rückwärtsinduktion gemessen (Experiment 2).
 5. **Kayles** (Experimente 1 und 5): Eine Reihe von Pins; ein Zug nimmt 1 oder 2 benachbarte Pins einer Reihe und kann sie so in zwei Reihen teilen. Dasselbe Verfahren, andere Züge.
         """
     )
@@ -352,18 +352,17 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Nim und Kayles, endlich viele Haufen, vollständige Rückwärtsinduktion** | Andere Misère-Spiele sind nicht gemessen. Für sie gibt es in der Literatur Misère-Quotienten (Plambeck und Siegel 2008, Lesestufe: Kurzfassung; hier nicht gerechnet). | `grundy-wert-demo`, `oktale-spiele-demo` (Normalspiel) |
+| **Nim und Kayles, endlich viele Haufen, vollständige Rückwärtsinduktion** | Andere Misère-Spiele sind nicht gemessen. Für sie gibt es in der Literatur Misère-Quotienten (Plambeck und Siegel 2008; hier nicht gerechnet). | `grundy-wert-demo`, `oktale-spiele-demo` (Normalspiel) |
 | **Raster bis k = 8 Haufen, m = 11, Kayles bis 30 Pins** | Die Regeln und Formeln sind nur in diesen Zellen gerechnet; die Tests prüfen die Misère-Regel für k = 1 bis 6 bei m = 7 und m = 11. Darüber hinaus gilt keine Aussage. | `nim-summe-demo` (Nim-Summe im Normalspiel) |
 | **Jeder Haufen unabhängig gleichverteilt** | Anteile falscher erster Züge gelten nur für diese Startverteilung (Experiment 3). Andere Verteilungen sind nicht gemessen. | – |
 | **Partie-Aussage für Nim, aufgezählt** | „Die Normalstrategie verliert jede Partie, die in einer Misère-Gewinnstellung mit mindestens einem Haufen ≥ 2 beginnt“ ist in den gezählten Zellen (Tabelle in Experiment 4) aufgezählt; ein Beweis steht hier nicht, und für Kayles ist sie nicht gemessen. | `endgame-tablebase-demo` (dieselbe Rückwärtsinduktion auf einem festen Schach-Endspiel) |
 | **Summierbarkeit: gewähltes Raster** | Die Zahlen 30 von 504 (Nim) und 38 von 490 (Kayles) sind Zählungen eines gewählten Rasters, keine Häufigkeiten unter Zufallsspielen. Ein Kontext genügt als Gegenbeispiel; ein fehlender Unterschied zeigt keine Gleichheit. | – |
-| **Sprague–Grundy** | Der Satz gilt im Normalspiel; in Misère ist ∗2 + ∗2 keinem einzelnen Haufen gleich (Siegel, Notizen, Lesestufe: Zusammenfassung). „Misère-Spiele haben keinen Grundy-Wert“ wäre trotzdem zu stark: Quotienten verallgemeinern die Idee (nach Plambeck und Siegel, Lesestufe: Kurzfassung). | – |
+| **Sprague–Grundy** | Der Satz gilt im Normalspiel; in Misère ist ∗2 + ∗2 keinem einzelnen Haufen gleich: Von den Einzelhaufen verliert nur ∗1 so wie ∗2 + ∗2, und der Kontext ∗2 + ∗2 trennt beide. „Misère-Spiele haben keinen Grundy-Wert“ wäre trotzdem zu stark: Quotienten verallgemeinern die Idee (Plambeck und Siegel). | – |
 """
 )
 st.markdown(
-    "**Literatur** (Lesestufe: Zusammenfassung oder Kurzfassung gelesen, nicht das Original; vor Veröffentlichung am Original prüfen): "
-    "C. L. Bouton, „Nim, a game with a complete mathematical theory“, *Annals of Mathematics* (2) 3 (1901/02), S. 35–39. "
-    "T. E. Plambeck und A. N. Siegel, „Misère quotients for impartial games“, *Journal of Combinatorial Theory, Series A* (2008), S. 593–622. "
+    "**Literatur.** C. L. Bouton, [„Nim, a game with a complete mathematical theory“](https://archive.org/details/jstor-1967631), *Annals of Mathematics* (2) 3 (1901/02), S. 35–39 (Normalregel; Abschnitt 6: Misère-Regel). "
+    "T. E. Plambeck und A. N. Siegel, [„Misère quotients for impartial games“](https://arxiv.org/abs/math/0609825), *Journal of Combinatorial Theory, Series A* (2008), S. 593–622 (Misère-Quotienten; Einleitung und Anfang von Abschnitt 2). "
     "Wo die Regel beim Zählen steht, nennen Tabellen immer die Regel (Normalspiel oder Misère) und wer beginnt."
 )
 
@@ -390,18 +389,6 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben sind $k$ Haufen mit Größen zwischen $0$ und $m$ und eine Regel (Normalspiel oder Misère). Gesucht ist für jede Position, ob der Zugberechtigte bei richtigem Spiel gewinnt, und wie sich die beiden Regeln
-unterscheiden.
-
-| Symbol | Bedeutung |
-|---|---|
-| $p = \{h_1, \dots, h_k\}$ | Position: Multimenge der Haufengrößen, $0 \le h_i \le m$ |
-| $\mathrm{Opt}(p)$ | Folgepositionen: ein Haufen $h_i$ wird auf eine kleinere Größe $h_i' < h_i$ gesetzt |
-| $\mathrm{P}_{\mathrm{N}},\ \mathrm{P}_{\mathrm{M}}$ | Verlustpositionen im Normalspiel bzw. in Misère (der Zugberechtigte verliert) |
-| $\mathrm{N}_{\mathrm{N}},\ \mathrm{N}_{\mathrm{M}}$ | Gewinnpositionen im Normalspiel bzw. in Misère (der Zugberechtigte gewinnt) |
-| $g,\ c$ | Zahl der Haufen mit $h_i \ge 2$ bzw. mit $h_i = 1$ |
-| $\oplus$ | Nim-Summe (bitweises XOR) |
-
 **Wahrheit (Rückwärtsinduktion).** Eine Position ohne Zug verliert im Normalspiel und gewinnt in Misère; sonst gewinnt sie genau dann, wenn eine Folgeposition verliert:
 
 $$p \in \mathrm{P}_{\mathrm{N}} \iff \mathrm{Opt}(p) \subseteq \mathrm{N}_{\mathrm{N}} \qquad (\text{leere Menge: } p \in \mathrm{P}_{\mathrm{N}})$$
@@ -426,9 +413,9 @@ der Zähler (falsche erste Normalzüge) ist $k\,(m-1)\,2^{k-1}$ in Startstellung
 
 $$A \equiv_{\mathrm{N}} B \iff A + B \in \mathrm{P}_{\mathrm{N}}.$$
 
-Austauschbarkeit in Misère wäre $o_{\mathrm{M}}(A+X) = o_{\mathrm{M}}(B+X)$ für alle $X$ (nach Plambeck und Siegel die Grundlage der Misère-Quotienten; Lesestufe: Kurzfassung). Die Demo zählt Gegenbeispiele in einem gewählten Raster; sie berechnet keinen Quotienten.
+Austauschbarkeit in Misère wäre $o_{\mathrm{M}}(A+X) = o_{\mathrm{M}}(B+X)$ für alle $X$. Plambeck und Siegel beschränken $X$ auf die Positionen eines festen Spiels; daraus entstehen die Misère-Quotienten. Die Demo zählt Gegenbeispiele in einem gewählten Raster; sie berechnet keinen Quotienten.
 
-**Literatur.** Bouton (1901/02) und Plambeck und Siegel (2008), siehe oben; beide nur in Zusammenfassung gelesen und vor Veröffentlichung am Original zu prüfen.
+**Literatur.** Bouton (1901/02) und Plambeck und Siegel (2008), siehe oben.
         """
     )
 
